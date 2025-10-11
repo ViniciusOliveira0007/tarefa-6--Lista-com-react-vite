@@ -1,48 +1,33 @@
 import { useState } from "react";
 
-function Lista ({itens}){
-    const [cor, setcor] = useState('');
+function Lista({ itens, onExcluir }) {
     
-
-    
-    function TrocaCor(){
-         const tom = 'red'
-         setcor(tom);
-         cor(setcor);
-         
-      
-    }
-
-    
-
     return (
         <>
             <h3>Lista de Coisas: </h3>
           
-                {itens.length > 0 ?(
-                itens.map((item, index)=> (
-                    <p style={
-                        {
-                            color: `${cor}`
-                        }
-
-                    }  key={index}>{item} <button onClick={TrocaCor}>excluir</button></p>
-                    ))) : (
-                    <p>Não existe</p>
-                )}
-
-                
 
 
-            
+            {itens.length > 0 ? (
+                itens.map((item, index) => (
+                    <p key={index}>
+                        {item}{' '}
+
+
+                        <button onClick={() => onExcluir(index)}>
+                            Excluir
+                        </button>
+
+
+                    </p>
+                ))
+            ) : (
+                <p>Não existe</p>
+            )}
+
             
         </>
-
     )
 }
 
-
 export default Lista
-
-
-
